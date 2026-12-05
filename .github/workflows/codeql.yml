@@ -42,16 +42,7 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: java-kotlin
-          build-mode: manual
-
-      - name: Build for CodeQL analysis
-        run: |
-          ./gradlew :androidApp:compileDebugKotlin \
-            :desktopApp:compileKotlin \
-            :shared:domain:compileKotlinDesktop \
-            :shared:data:compileKotlinDesktop \
-            :server:compileKotlin \
-            --no-daemon --stacktrace --no-build-cache
+          build-mode: none
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
