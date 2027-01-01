@@ -109,3 +109,9 @@ scripts/             validate-pr.sh and pre-commit-hook.sh
 | `web-image` | ubuntu | Docker build + push (web) |
 
 All jobs must be green before a PR is merged.
+
+---
+
+## OpenSpec workflow
+
+See "OpenSpec workflow" in [AGENTS.md](AGENTS.md). It applies to every change in behaviour.

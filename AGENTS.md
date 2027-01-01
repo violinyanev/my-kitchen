@@ -388,4 +388,19 @@ All jobs must pass before merging to `main`.
 - `app-rewrite` — KMP rewrite (current)
 - Feature branches from `app-rewrite` during development
 
+## OpenSpec workflow
 
+`openspec/specs/` describes how this project behaves today. Read the matching spec before you change something. If spec and code disagree, find out which one is wrong and fix that one.
+
+For new or changed behaviour:
+
+1. **Propose:** create a change under `openspec/changes/<name>/` (skill `openspec-propose`).
+2. **Apply:** implement and test it (skill `openspec-apply-change`).
+3. **Archive:** merge its specs into `openspec/specs/` (skill `openspec-archive-change`) and run `openspec validate --all --strict`.
+4. **Ship:** commit code, specs and the archived change together, then push, deploy and verify as usual.
+
+The owner's request covers all four steps, so don't wait for approval after the proposal. Stop there only if they asked for a plan, or if a decision is open that only they can make.
+
+No change is needed for fixes that restore specified behaviour, version updates, refactoring, documentation and content. If a spec turns out to be wrong, correct it directly.
+
+Without the `openspec` command, use `npx -y @fission-ai/openspec@2.5.0`.
