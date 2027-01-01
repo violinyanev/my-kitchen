@@ -1,0 +1,12 @@
+schema: spec-driven
+
+context: |
+  This repository is public. Specs and changes must not contain addresses inside the home network, secrets or personal details.
+  The Android, iOS, web and image builds run only in CI. Plan for CI to confirm changes to them.
+
+rules:
+  specs:
+    - Describe behaviour that a user or another system can observe, not the implementation.
+    - Write only what is verified in the code or agreed in the change. Known bugs are not requirements.
+  tasks:
+    - End with checking the change; leave out commit, deployment and archiving, which follow the repository instructions.
